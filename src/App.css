@@ -18,12 +18,27 @@
   font-style: normal;
 }
 
+.background {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.15); /* leve véu transparente */
+  backdrop-filter: blur(6px); /* efeito de desfoque */
+  -webkit-backdrop-filter: blur(6px); /* suporte para Safari/iOS */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
 .create-reminder-modal {
-    padding: 12px 24px 24px 24px;
-    margin: 48px 12px;
-    background: #e6f1f8;
-    border-radius: 20px;
-    border: 1px solid #ccc;
+  padding: 12px 24px 24px 24px;
+  margin: 48px 12px;
+  background: #e6f1f8;
+  border-radius: 20px;
+  border: 1px solid #9eb2d8;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); /* destaca o modal do fundo desfocado */
 }
 .create-reminder-modal h2 {
     text-align: center;
@@ -43,7 +58,9 @@
 }
 
 .create-reminder-modal input[type=text],
-.create-reminder-modal input[type=date] {
+.create-reminder-modal input[type=date],
+.create-reminder-modal input[type=time],
+.create-reminder-modal select {
     width: 100%;
     padding: 12px;
     border: 1px solid #ccc;
@@ -54,7 +71,7 @@
     resize: vertical;
 }
 
-.create-reminder-modal input[type=submit] {
+.create-reminder-modal button[type=submit] {
     background: #64B5F6;
     margin: 0 auto;
     outline: 0;
@@ -66,6 +83,11 @@
     position: relative;
     display: inline-block;
     text-align: center;
+}
+
+.create-reminder-modal button[type=submit]:hover {
+    background: #6497f6;
+    cursor: pointer;
 }
 
 .center {

@@ -1,16 +1,42 @@
-# React + Vite
+# App Lembretes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação móvel de lembretes construída com **React** e **Capacitor**, com agendamento de notificações locais no **Android** (`@capacitor/local-notifications`) e persistência local no navegador/WebView com `localStorage`.
 
-Currently, two official plugins are available:
+## Funcionalidades
+* Criação de lembretes com título, descrição, data, hora e antecedência do aviso (ex.: `30 min antes`, `1 hora`, `2 horas`).
+* Validação dos campos do formulário antes de guardar.
+* Agendamento de notificações locais no Android com cálculo da hora de disparo a partir da antecedência escolhida.
+* Persistência dos lembretes em `localStorage`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologias utilizadas
+* **React** (Vite / SPA)
+* **Capacitor** (`@capacitor/core`, `@capacitor/cli`, `@capacitor/android`)
+* **@capacitor/local-notifications**
+* **Android Studio** (testado no emulador Pixel 10)
 
-## React Compiler
+## Como correr em desenvolvimento (Web)
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Como gerar e correr no Android
+1. Compila a aplicação web:
+   ```bash
+   npm run build
+   ```
+2. Sincroniza os ficheiros e plugins com o projeto Android:
+   ```bash
+   npx cap sync
+   ```
+3. Abre o projeto no Android Studio e executa no emulador ou dispositivo:
+   ```bash
+   npx cap open android
+   ```
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Permissões Android
+No ficheiro `android/app/src/main/AndroidManifest.xml`, certifica-te de que tens as permissões necessárias para notificações e alarmes exatos:
+```xml
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+```

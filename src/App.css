@@ -6,88 +6,93 @@
   box-sizing: border-box;
 }
 
+body {
+  font-family: "Ubuntu", sans-serif;
+}
+
+main {
+  padding-bottom: 5.5rem; /* evita tapar o último conteúdo com o rodapé fixo */
+}
+
 .cabecalho {
   background-color: #f8f9fa;
   padding: 1rem;
   border-bottom: 4px solid #ccc;
   text-align: center;
-
   color: #007bff;
-  font-family: "Ubuntu", sans-serif;
   font-weight: bold;
-  font-style: normal;
 }
 
 .background {
-  display: flex;
+  display: flex; /* altera para none via JS/classe quando fechado */
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(255, 255, 255, 0.15); /* leve véu transparente */
-  backdrop-filter: blur(6px); /* efeito de desfoque */
-  -webkit-backdrop-filter: blur(6px); /* suporte para Safari/iOS */
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   justify-content: center;
   align-items: center;
+  padding: 16px;
   z-index: 9999;
 }
 
 .create-reminder-modal {
-  padding: 12px 24px 24px 24px;
-  margin: 48px 12px;
+  width: 100%;
+  max-width: 420px;
+  padding: 16px 24px 24px 24px;
   background: #e6f1f8;
   border-radius: 20px;
   border: 1px solid #9eb2d8;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); /* destaca o modal do fundo desfocado */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
+
 .create-reminder-modal h2 {
-    text-align: center;
-    margin-bottom: 24px;
-    color: #007bff;
-    font-family: "Ubuntu", sans-serif;
-    font-weight: bold;
-    font-style: normal;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #007bff;
+  font-weight: bold;
 }
 
 .create-reminder-modal label {
-    color: #007bff;
-    font-size: 15px;
-    font-family: "Ubuntu", sans-serif;
-    font-weight: bold;
-    font-style: normal;
+  display: block;
+  color: #007bff;
+  font-size: 15px;
+  font-weight: bold;
 }
 
-.create-reminder-modal input[type=text],
-.create-reminder-modal input[type=date],
-.create-reminder-modal input[type=time],
+.create-reminder-modal input[type="text"],
+.create-reminder-modal input[type="date"],
+.create-reminder-modal input[type="time"],
 .create-reminder-modal select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box;
-    margin-top: 6px;
-    margin-bottom: 16px;
-    resize: vertical;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
 }
 
-.create-reminder-modal button[type=submit] {
-    background: #64B5F6;
-    margin: 0 auto;
-    outline: 0;
-    color: white;
-    border: 0;
-    padding: 12px 24px;
-    border-radius: 4px;
-    transition: all ease-in-out 0.1s;
-    position: relative;
-    display: inline-block;
-    text-align: center;
+.create-reminder-modal button[type="submit"] {
+  background: #64B5F6;
+  color: #ffffff;
+  border: 0;
+  outline: 0;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background-color 0.15s ease-in-out;
+  cursor: pointer;
 }
 
-.create-reminder-modal button[type=submit]:hover {
-    background: #6497f6;
-    cursor: pointer;
+.create-reminder-modal button[type="submit"]:hover {
+  background: #6497f6;
 }
 
 .center {
@@ -101,8 +106,10 @@
   bottom: 0;
   left: 0;
   right: 0;
+  background-color: #ffffff;
   border-top: 4px solid #ccc;
   padding: 5px;
+  transition: background-color 0.15s ease-in-out;
 }
 
 .rodape:hover {
@@ -110,30 +117,66 @@
 }
 
 .create-reminder {
-  /* coteudo */
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 8px;
   justify-content: center;
   align-items: center;
   margin-bottom: 2px;
-  /* a - span */
   text-decoration: none;
   color: #007bff;
-  font-family: "Ubuntu", sans-serif;
   font-weight: bold;
-  font-style: normal;
 }
-
 
 .icon-reminder {
   font-size: 30px;
   color: #007bff;
-  margin-bottom: -15px;
+  line-height: 1;
 }
 
-
-main {
-  padding-bottom: 5rem; /* evita tapar o último conteúdo */
+.campo-wrapper {
+  position: relative;
+  display: block;
+  width: 100%;
 }
+
+.campo-wrapper input,
+.campo-wrapper select {
+  margin-bottom: 0;
+}
+
+.campo-wrapper {
+  margin-bottom: 16px;
+}
+
+.balao-erro {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  white-space: nowrap;
+  background-color: #b1dcf5;
+  color: #000000;
+  border: 1px solid #9eb2d8;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Borda da setinha do balão */
+.balao-erro::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  right: 14px;
+  border-width: 7px;
+  border-style: solid;
+  border-color: transparent transparent #9eb2d8 transparent;
+}
+

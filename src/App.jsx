@@ -14,7 +14,15 @@ function App() {
 
   const autoIncrementId = useRef(1);
   const [erros, setErros] = useState("");
-  
+  const [data, setData] = useState({
+    id: null,
+    title: "",
+    descricao: "",
+    date: "",
+    time: "",
+    reminder: ""
+  });
+
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -49,6 +57,7 @@ function App() {
       time: event.target.time.value,
       reminder: event.target.reminder.value
     }
+    setData(data);
 
     console.log('Lembrete criado com sucesso!');
     console.log('ID:', data.id);
@@ -66,10 +75,7 @@ function App() {
       <header className="cabecalho">
         <h1>Lembretes</h1>
       </header>
-      <main>
-      </main>
 
-      {/* TODO: Implement new options for create reminder e.g. title, date, time for reminder 1hr 2hr 2days, etc.*/}
       {createReminder && (
         <div className="background">
           <div className="create-reminder-modal">
@@ -90,10 +96,10 @@ function App() {
                 <label htmlFor="reminder">Lembrete</label>
                 <select id="reminder" name="reminder" className={erros ? "input-erro" : ""}>
                   <option value="">Selecione</option>
-                  <option value="1hr">1 hora antes</option>
-                  <option value="2hr">2 horas antes</option>
-                  <option value="1day">1 dia antes</option>
-                  <option value="2days">2 dias antes</option>
+                  <option value="1hora antes">1 hora antes</option>
+                  <option value="2horas antes">2 horas antes</option>
+                  <option value="1dia antes">1 dia antes</option>
+                  <option value="2dias antes">2 dias antes</option>
                 </select>
                 {erros && <span className="balao-erro">{erros}</span>}
               </div>
@@ -104,6 +110,18 @@ function App() {
           </div>
         </div>
       )}
+
+
+      <div className="reminder-done">
+        <h3>{data.title}</h3>
+        <p>{data.descricao}</p>
+        <div className="data-hora">
+          <span className="data">Data: {data.date}</span>
+            <br />
+          <span className="hora">Hora de conclusao: {data.time}</span>
+        </div>
+        <span className="lembrete">Aviso: {data.reminder}</span>
+      </div>
 
       <footer className="rodape">
         <nav>

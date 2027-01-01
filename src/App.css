@@ -48,6 +48,22 @@ main {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
+.close-button {
+  top: 16px;
+  left: 16px;
+  background: none;
+  border: solid 2px #007bff;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  color: #007bff;
+}
+
 .create-reminder-modal h2 {
   text-align: center;
   margin-bottom: 20px;

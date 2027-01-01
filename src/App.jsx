@@ -1,6 +1,7 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendarPlus } from '@fortawesome/free-regular-svg-icons';
+import { LocalNotifications } from '@capacitor/local-notifications';
 import './App.css';
 
 function App() {
@@ -35,7 +36,7 @@ function App() {
     } else if (!descricao) {
       setErros("Insira uma descrição para a tarefa.");
       return;
-    } else if (!date || date < Date.now()) {
+    } else if (!date) {
       setErros("Insira uma data valida para a tarefa.");
       return;
     } else if(!time) {
@@ -58,8 +59,70 @@ function App() {
     setErros("");
     setCreateReminder(false);
     event.target.reset();
+    agendarNotificacao(reminder);
+
+    
   }
   
+
+  useEffect(() => {
+    const pedirPermissao = async () => {
+      try {
+        await LocalNotifications.requestPermissions();
+      } catch (e) {
+        console.log('Notificações não suportadas neste ambiente:', e);
+      }
+    };
+    pedirPermissao();
+  }, []);
+
+  const agendarNotificacao = async (lembrete) => {
+  // Junta a data "YYYY-MM-DD" com a hora "HH:mm"
+  const dataTarefa = new Date(`${lembrete.date}T${lembrete.time}:00`);
+
+  // Calcula os milissegundos a subtrair conforme o aviso escolhido
+  let minutosAntes = 0;
+  if (lembrete.reminder.includes('1 hora')) minutosAntes = 60;
+  else if (lembrete.reminder.includes('2 horas')) minutosAntes = 120;
+  else if (lembrete.reminder.includes('1 dia')) minutosAntes = 1440;
+  else if (lembrete.reminder.includes('2 dias')) minutosAntes = 2880;
+  else if (lembrete.reminder.includes('20 min')) minutosAntes = 20;
+  else if (lembrete.reminder.includes('30 min')) minutosAntes = 30 / 60;
+  // podes adicionar mais opções conforme o teu <select>
+
+  const dataNotificacao = new Date(dataTarefa.getTime() - minutosAntes * 60 * 1000);
+
+  // Só agenda se a data for no futuro
+  if (dataNotificacao <= new Date()) {
+    console.log('A hora da notificação já passou.');
+    return;
+  }
+
+  await LocalNotifications.schedule({
+    notifications: [
+      {
+        id: lembrete.id, // tem de ser um número inteiro (ex: Math.floor(Date.now() / 1000))
+        title: lembrete.title,
+        body: `${lembrete.descricao} (${lembrete.reminder})`,
+        schedule: { at: dataNotificacao },
+        sound: null,
+        attachments: null,
+        actionTypeId: '',
+        extra: null,
+      },
+    ],
+  });
+};
+
+const cancelarNotificacao = async (id) => {
+  try {
+    await LocalNotifications.cancel({
+      notifications: [{ id }],
+    });
+  } catch (e) {
+    console.log('Erro ao cancelar notificação:', e);
+  }
+};
 
   return (
     <div className="App">
@@ -87,6 +150,8 @@ function App() {
                 <label htmlFor="reminder">Lembrete</label>
                 <select id="reminder" name="reminder" className={erros ? "input-erro" : ""}>
                   <option value="">Selecione</option>
+                  <option value="20 min antes">20 min antes</option>
+                  <option value="30 min antes">30 min antes</option>
                   <option value="1 hora antes">1 hora antes</option>
                   <option value="2 horas antes">2 horas antes</option>
                   <option value="1 dia antes">1 dia antes</option>
@@ -120,7 +185,15 @@ function App() {
               <div className="confirmation-modal">
                 <h3>Tens acerteza que ta feito?</h3>
                 <div className=".modal-actions">
-                  <button className ="confirmButton" onClick={() => setReminders(reminders.filter((reminder) => reminder.id !== item.id))}>SIM</button>
+                  <button
+                    className="confirmButton"
+                    onClick={() => {
+                      cancelarNotificacao(item.id);
+                      setReminders(reminders.filter((reminder) => reminder.id !== item.id));
+                    }}
+                  >
+                    SIM
+                  </button>
                   <button className ="cancelButton" onClick={() => setReminderDone(false)}>NÃO</button>
                 </div>
               </div>

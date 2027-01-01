@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendarPlus } from '@fortawesome/free-regular-svg-icons';
 import './App.css';
@@ -8,8 +8,32 @@ function App() {
   const[createReminder, setCreateReminder] = useState(false);
   
   const toggleCreateReminder = () => {
+    event.preventDefault();
     setCreateReminder(true);
   };
+
+  const autoIncrementId = useRef(1);
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const data = {
+      id: autoIncrementId.current++,
+      title: event.target.title.value,
+      date: event.target.date.value,
+      time: event.target.time.value,
+      reminder: event.target.reminder.value
+    }
+
+    console.log('Lembrete criado com sucesso!');
+    console.log('ID:', data.id);
+    console.log('Tarefa:', data.title);
+    console.log('Data:', data.date);
+    console.log('Hora:', data.time);
+    console.log('Lembrete:', data.reminder);
+
+    setCreateReminder(false);
+  }
 
   return (
     <div className="App">
@@ -19,24 +43,37 @@ function App() {
       <main>
       </main>
 
+      {/* TODO: Implement new options for create reminder e.g. title, date, time for reminder 1hr 2hr 2days, etc.*/}
       {createReminder && (
-        <div className="create-reminder-modal">
-          <h2>Criar Lembrete</h2>
-          <form className="create-reminder-form">
-            <label htmlFor="title">Tarefa</label>
-            <input type="text" id="title" name="title" required />
-            <label htmlFor="date">Data</label>
-            <input type="date" id="date" name="date" required />
-            <div className="center">
-              <input type="submit" value="Salvar" onClick={() => setCreateReminder(false)} /> 
-            </div>
-          </form>
+        <div className="background">
+          <div className="create-reminder-modal">
+            <h2>Criar Lembrete</h2>
+            <form className="create-reminder-form" onSubmit={handleSubmit}>
+              <label htmlFor="title">Tarefa</label>
+              <input type="text" id="title" name="title" required />
+              <label htmlFor="date">Data</label>
+              <input type="date" id="date" name="date" required />
+              <label htmlFor="time">Hora</label>
+              <input type="time" id="time" name="time" required />
+              <label htmlFor="reminder">Lembrete</label>
+              <select id="reminder" name="reminder" required>
+                <option value="">Selecione</option>
+                <option value="1hr">1 hora antes</option>
+                <option value="2hr">2 horas antes</option>
+                <option value="1day">1 dia antes</option>
+                <option value="2days">2 dias antes</option>
+              </select>
+              <div className="center">
+                <button type="submit" value="Salvar">Criar</button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
 
       <footer className="rodape">
         <nav>
-          <a className= "create-reminder" href="#lembrete" onClick={toggleCreateReminder}>
+          <a className= "create-reminder" onClick={toggleCreateReminder}>
             <div className="icon-reminder">
               <FontAwesomeIcon icon={faCalendarPlus} aria-hidden="true" />
             </div>

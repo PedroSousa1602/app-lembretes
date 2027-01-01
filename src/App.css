@@ -150,33 +150,17 @@ main {
 }
 
 .balao-erro {
-  position: absolute;
-  top: calc(100% + 6px);
+  margin-top: 10px;
   right: 0;
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 6px;
-  max-width: 100%;
-  white-space: nowrap;
-  background-color: #b1dcf5;
+  background-color: #f5b1b1;
   color: #000000;
-  border: 1px solid #9eb2d8;
   padding: 6px 10px;
   border-radius: 6px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: bold;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-}
-
-/* Borda da setinha do balão */
-.balao-erro::before {
-  content: "";
-  position: absolute;
-  bottom: 100%;
-  right: 14px;
-  border-width: 7px;
-  border-style: solid;
-  border-color: transparent transparent #9eb2d8 transparent;
 }
 

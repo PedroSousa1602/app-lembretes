@@ -206,3 +206,44 @@ main {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
+.reminder-done {
+  background: #f4f8ff;
+  border: 1px solid #d0def2;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px;
+}
+
+.reminder-done h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #111;
+}
+
+.reminder-done p {
+  margin: 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.data-hora {
+  display: flex;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #444;
+  margin-top: 4px;
+}
+
+.lembrete {
+  align-self: flex-start;
+  background: #e1ecff;
+  color: #0b57d0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}

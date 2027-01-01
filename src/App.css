@@ -32,6 +32,7 @@ main {
   background-color: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  background-color: rgba(0, 0, 0, 0.25);
   justify-content: center;
   align-items: center;
   padding: 16px;
@@ -80,7 +81,32 @@ main {
 
 .create-reminder-modal input[type="text"],
 .create-reminder-modal input[type="date"],
-.create-reminder-modal input[type="time"],
+.create-reminder-modal input[type="time"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  resize: none; 
+}
+
+.create-reminder-modal textarea {
+  width: 100%;
+  padding: 15px 10px 25px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  resize: none; 
+}
+
 .create-reminder-modal select {
   width: 100%;
   padding: 12px;

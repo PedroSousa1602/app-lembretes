@@ -68,6 +68,9 @@ function App() {
       {createReminder && (
         <div className="background">
           <div className="create-reminder-modal">
+            <button className="close-button" onClick={() => setCreateReminder(false)}>
+              X
+              </button>
             <h2>Criar Lembrete</h2>
             <form className="create-reminder-form" onSubmit={handleSubmit} noValidate>
                 <div className="campo-wrapper">

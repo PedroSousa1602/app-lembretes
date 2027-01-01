@@ -6,11 +6,14 @@ import './App.css';
 function App() {
 
   const[createReminder, setCreateReminder] = useState(false);
-  
+  const [reminderDone, setReminderDone] = useState(false);
   const toggleCreateReminder = () => {
-    event.preventDefault();
     setCreateReminder(true);
   };
+
+  const toggledoneReminder = () => {
+    setReminderDone(true);
+  }
 
   const autoIncrementId = useRef(1);
   const [erros, setErros] = useState("");
@@ -101,19 +104,32 @@ function App() {
 
       {reminders.map((item) => (
         <div className="reminder-done">
-        
-        <h3>{item.title}</h3>
-        <p>{item.descricao}</p>
-        <div className="data-hora">
-          <span className="data">Data: {item.date}</span>
-            <br />
-          <span className="hora">Hora de conclusão: {item.time}</span>
-        </div>
-        <span className="lembrete">Aviso: {item.reminder}</span>
+          <h3>{item.title}</h3>
+          <p>{item.descricao}</p>
+          <div className="data-hora">
+            <span className="data">Data: {item.date}</span>
+              <br />
+            <span className="hora">Hora de conclusão: {item.time}</span>
+          </div>
+          <div className="alignment">
+            <span className="lembrete">Aviso: {item.reminder}</span>
+            <button className="done-button" onClick={toggledoneReminder}>
+              Feito
+            </button>
+            {reminderDone && (
+              <div className="confirmation-modal">
+                <h3>Tens acerteza que ta feito?</h3>
+                <div className=".modal-actions">
+                  <button className ="confirmButton" onClick={() => setReminders(reminders.filter((reminder) => reminder.id !== item.id))}>SIM</button>
+                  <button className ="cancelButton" onClick={() => setReminderDone(false)}>NÃO</button>
+                </div>
+              </div>
+            )}
+          </div>
       </div>
       ))}
       
-
+      
       <footer className="rodape">
         <nav>
           <a className= "create-reminder" onClick={toggleCreateReminder}>

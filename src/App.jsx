@@ -84,10 +84,10 @@ function App() {
                 <label htmlFor="reminder">Lembrete</label>
                 <select id="reminder" name="reminder" className={erros ? "input-erro" : ""}>
                   <option value="">Selecione</option>
-                  <option value="1hora antes">1 hora antes</option>
-                  <option value="2horas antes">2 horas antes</option>
-                  <option value="1dia antes">1 dia antes</option>
-                  <option value="2dias antes">2 dias antes</option>
+                  <option value="1 hora antes">1 hora antes</option>
+                  <option value="2 horas antes">2 horas antes</option>
+                  <option value="1 dia antes">1 dia antes</option>
+                  <option value="2 dias antes">2 dias antes</option>
                 </select>
                 {erros && <span className="balao-erro">{erros}</span>}
               </div>
@@ -107,7 +107,7 @@ function App() {
         <div className="data-hora">
           <span className="data">Data: {item.date}</span>
             <br />
-          <span className="hora">Hora de conclusao: {item.time}</span>
+          <span className="hora">Hora de conclusão: {item.time}</span>
         </div>
         <span className="lembrete">Aviso: {item.reminder}</span>
       </div>

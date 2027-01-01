@@ -120,6 +120,16 @@ function App() {
   }
 };
 
+const cancelarNotificacao = async (id) => {
+  try {
+    await LocalNotifications.cancel({
+      notifications: [{ id }],
+    });
+  } catch (e) {
+    console.log('Erro ao cancelar notificação:', e);
+  }
+};
+
   return (
     <div className="App">
       <header className="cabecalho">

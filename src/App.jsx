@@ -19,12 +19,16 @@ function App() {
     event.preventDefault();
 
     const title = event.target.title.value.trim();
+    const descricao = event.target.descricao.value.trim();
     const date = event.target.date.value;
     const time = event.target.time.value;
     const reminder = event.target.reminder.value;
 
     if (!title) {
       setErros("Insira um título para a tarefa.");
+      return;
+    } else if (!descricao) {
+      setErros("Insira uma descrição para a tarefa.");
       return;
     } else if (!date) {
       setErros("Insira uma data para a tarefa.");
@@ -40,6 +44,7 @@ function App() {
     const data = {
       id: autoIncrementId.current++,
       title: event.target.title.value,
+      descricao: event.target.descricao.value,
       date: event.target.date.value,
       time: event.target.time.value,
       reminder: event.target.reminder.value
@@ -75,7 +80,9 @@ function App() {
             <form className="create-reminder-form" onSubmit={handleSubmit} noValidate>
                 <div className="campo-wrapper">
                 <label htmlFor="title">Tarefa</label>
-                <input type="text" id="title" name="title" className={erros ? "input-erro" : ""} />
+                <input type="text" id="title" name="title" className={erros ? "input-erro" : ""} placeholder='Insira um titulo' />
+                <label htmlFor="descricao">Descrição</label>
+                <textarea id="descricao" name="descricao" className={erros ? "input-erro" : ""} placeholder='Insira uma descrição'></textarea>
                 <label htmlFor="date">Data</label>
                 <input type="date" id="date" name="date" className={erros ? "input-erro" : ""}/>
                 <label htmlFor="time">Hora</label>

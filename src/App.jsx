@@ -1,12 +1,11 @@
-import { useState, useRef, useEffect } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCalendarPlus } from '@fortawesome/free-regular-svg-icons';
-import { LocalNotifications } from '@capacitor/local-notifications';
-import './App.css';
+import { useState, useRef, useEffect } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCalendarPlus } from "@fortawesome/free-regular-svg-icons";
+import { LocalNotifications } from "@capacitor/local-notifications";
+import "./App.css";
 
 function App() {
-
-  const[createReminder, setCreateReminder] = useState(false);
+  const [createReminder, setCreateReminder] = useState(false);
   const [reminderDone, setReminderDone] = useState(false);
   const toggleCreateReminder = () => {
     setCreateReminder(true);
@@ -14,14 +13,14 @@ function App() {
 
   const toggledoneReminder = () => {
     setReminderDone(true);
-  }
+  };
 
   const autoIncrementId = useRef(1);
   const [erros, setErros] = useState("");
   const [reminders, setReminders] = useState([]);
-  const today = new Date().toLocaleDateString('en-CA');
+  const today = new Date().toLocaleDateString("en-CA");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const title = event.target.title.value.trim();
@@ -39,10 +38,10 @@ function App() {
     } else if (!date) {
       setErros("Insira uma data valida para a tarefa.");
       return;
-    } else if(!time) {
+    } else if (!time) {
       setErros("Insira uma hora para a tarefa.");
       return;
-    } else if(!reminder) {
+    } else if (!reminder) {
       setErros("Selecione uma opção de lembrete.");
       return;
     }
@@ -53,74 +52,71 @@ function App() {
       descricao,
       date,
       time,
-      reminder
+      reminder,
     };
     setReminders([...reminders, newReminder]);
     setErros("");
     setCreateReminder(false);
     event.target.reset();
-    agendarNotificacao(reminder);
-
-    
+    await agendarNotificacao(newReminder);
   }
-  
 
   useEffect(() => {
     const pedirPermissao = async () => {
       try {
         await LocalNotifications.requestPermissions();
       } catch (e) {
-        console.log('Notificações não suportadas neste ambiente:', e);
+        console.log("Notificações não suportadas neste ambiente:", e);
       }
     };
     pedirPermissao();
   }, []);
 
-  const agendarNotificacao = async (lembrete) => {
-  // Junta a data "YYYY-MM-DD" com a hora "HH:mm"
-  const dataTarefa = new Date(`${lembrete.date}T${lembrete.time}:00`);
-
-  // Calcula os milissegundos a subtrair conforme o aviso escolhido
-  let minutosAntes = 0;
-  if (lembrete.reminder.includes('1 hora')) minutosAntes = 60;
-  else if (lembrete.reminder.includes('2 horas')) minutosAntes = 120;
-  else if (lembrete.reminder.includes('1 dia')) minutosAntes = 1440;
-  else if (lembrete.reminder.includes('2 dias')) minutosAntes = 2880;
-  else if (lembrete.reminder.includes('20 min')) minutosAntes = 20;
-  else if (lembrete.reminder.includes('30 min')) minutosAntes = 30 / 60;
-  // podes adicionar mais opções conforme o teu <select>
-
-  const dataNotificacao = new Date(dataTarefa.getTime() - minutosAntes * 60 * 1000);
-
-  // Só agenda se a data for no futuro
-  if (dataNotificacao <= new Date()) {
-    console.log('A hora da notificação já passou.');
+    const agendarNotificacao = async (lembrete) => {
+  if (!lembrete || typeof lembrete !== 'object') {
+    console.log('ERRO: agendarNotificacao recebeu algo que não é um objeto:', lembrete);
     return;
   }
 
-  await LocalNotifications.schedule({
-    notifications: [
-      {
-        id: lembrete.id, // tem de ser um número inteiro (ex: Math.floor(Date.now() / 1000))
-        title: lembrete.title,
-        body: `${lembrete.descricao} (${lembrete.reminder})`,
-        schedule: { at: dataNotificacao },
-        sound: null,
-        attachments: null,
-        actionTypeId: '',
-        extra: null,
-      },
-    ],
-  });
-};
+  console.log('1. Lembrete recebido:', JSON.stringify(lembrete));
 
-const cancelarNotificacao = async (id) => {
+  const dataTarefa = new Date(`${lembrete.date}T${lembrete.time}:00`);
+  const aviso = String(lembrete.reminder || '');
+
+  let minutosAntes = 0;
+  if (aviso.includes('1 hora')) minutosAntes = 60;
+  else if (aviso.includes('2 horas')) minutosAntes = 120;
+  else if (aviso.includes('30 min')) minutosAntes = 30;
+
+  const dataNotificacao = new Date(dataTarefa.getTime() - minutosAntes * 60 * 1000);
+  console.log('2. Data tarefa:', dataTarefa.toString());
+  console.log('3. Data notificação:', dataNotificacao.toString());
+  console.log('4. Agora:', new Date().toString());
+
+  if (isNaN(dataNotificacao.getTime())) {
+    console.log('ERRO: data inválida! Verifica date e time:', lembrete.date, lembrete.time);
+    return;
+  }
+
+  if (dataNotificacao <= new Date()) {
+    console.log('PAROU: a hora da notificação já passou!');
+    return;
+  }
+
   try {
-    await LocalNotifications.cancel({
-      notifications: [{ id }],
+    await LocalNotifications.schedule({
+      notifications: [
+        {
+          id: lembrete.id,
+          title: lembrete.title || 'Lembrete',
+          body: `${lembrete.descricao || ''} (${aviso})`.trim(),
+          schedule: { at: dataNotificacao },
+        },
+      ],
     });
+    console.log('5. Agendado com sucesso! ID:', lembrete.id);
   } catch (e) {
-    console.log('Erro ao cancelar notificação:', e);
+    console.error('ERRO ao agendar:', e);
   }
 };
 
@@ -133,22 +129,55 @@ const cancelarNotificacao = async (id) => {
       {createReminder && (
         <div className="background">
           <div className="create-reminder-modal">
-            <button className="close-button" onClick={() => setCreateReminder(false)}>
+            <button
+              className="close-button"
+              onClick={() => setCreateReminder(false)}
+            >
               X
-              </button>
+            </button>
             <h2>Criar Lembrete</h2>
-            <form className="create-reminder-form" onSubmit={handleSubmit} noValidate>
-                <div className="campo-wrapper">
+            <form
+              className="create-reminder-form"
+              onSubmit={handleSubmit}
+              noValidate
+            >
+              <div className="campo-wrapper">
                 <label htmlFor="title">Tarefa</label>
-                <input type="text" id="title" name="title" className={erros ? "input-erro" : ""} placeholder='Insira um titulo' />
+                <input
+                  type="text"
+                  id="title"
+                  name="title"
+                  className={erros ? "input-erro" : ""}
+                  placeholder="Insira um titulo"
+                />
                 <label htmlFor="descricao">Descrição</label>
-                <textarea id="descricao" name="descricao" className={erros ? "input-erro" : ""} placeholder='Insira uma descrição'></textarea>
+                <textarea
+                  id="descricao"
+                  name="descricao"
+                  className={erros ? "input-erro" : ""}
+                  placeholder="Insira uma descrição"
+                ></textarea>
                 <label htmlFor="date">Data</label>
-                <input type="date" id="date" name="date" min={today} className={erros ? "input-erro" : ""}/>
+                <input
+                  type="date"
+                  id="date"
+                  name="date"
+                  min={today}
+                  className={erros ? "input-erro" : ""}
+                />
                 <label htmlFor="time">Hora</label>
-                <input type="time" id="time" name="time" className={erros ? "input-erro" : ""}/>
+                <input
+                  type="time"
+                  id="time"
+                  name="time"
+                  className={erros ? "input-erro" : ""}
+                />
                 <label htmlFor="reminder">Lembrete</label>
-                <select id="reminder" name="reminder" className={erros ? "input-erro" : ""}>
+                <select
+                  id="reminder"
+                  name="reminder"
+                  className={erros ? "input-erro" : ""}
+                >
                   <option value="">Selecione</option>
                   <option value="20 min antes">20 min antes</option>
                   <option value="30 min antes">30 min antes</option>
@@ -160,7 +189,9 @@ const cancelarNotificacao = async (id) => {
                 {erros && <span className="balao-erro">{erros}</span>}
               </div>
               <div className="center">
-                <button type="submit" value="Salvar">Criar</button>
+                <button type="submit" value="Salvar">
+                  Criar
+                </button>
               </div>
             </form>
           </div>
@@ -173,7 +204,7 @@ const cancelarNotificacao = async (id) => {
           <p>{item.descricao}</p>
           <div className="data-hora">
             <span className="data">Data: {item.date}</span>
-              <br />
+            <br />
             <span className="hora">Hora de conclusão: {item.time}</span>
           </div>
           <div className="alignment">
@@ -189,23 +220,29 @@ const cancelarNotificacao = async (id) => {
                     className="confirmButton"
                     onClick={() => {
                       cancelarNotificacao(item.id);
-                      setReminders(reminders.filter((reminder) => reminder.id !== item.id));
+                      setReminders(
+                        reminders.filter((reminder) => reminder.id !== item.id),
+                      );
                     }}
                   >
                     SIM
                   </button>
-                  <button className ="cancelButton" onClick={() => setReminderDone(false)}>NÃO</button>
+                  <button
+                    className="cancelButton"
+                    onClick={() => setReminderDone(false)}
+                  >
+                    NÃO
+                  </button>
                 </div>
               </div>
             )}
           </div>
-      </div>
+        </div>
       ))}
-      
-      
+
       <footer className="rodape">
         <nav>
-          <a className= "create-reminder" onClick={toggleCreateReminder}>
+          <a className="create-reminder" onClick={toggleCreateReminder}>
             <div className="icon-reminder">
               <FontAwesomeIcon icon={faCalendarPlus} aria-hidden="true" />
             </div>

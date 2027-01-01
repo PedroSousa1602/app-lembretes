@@ -15,6 +15,7 @@ function App() {
   const autoIncrementId = useRef(1);
   const [erros, setErros] = useState("");
   const [reminders, setReminders] = useState([]);
+  const today = new Date().toLocaleDateString('en-CA');
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -31,8 +32,8 @@ function App() {
     } else if (!descricao) {
       setErros("Insira uma descrição para a tarefa.");
       return;
-    } else if (!date) {
-      setErros("Insira uma data para a tarefa.");
+    } else if (!date || date < Date.now()) {
+      setErros("Insira uma data valida para a tarefa.");
       return;
     } else if(!time) {
       setErros("Insira uma hora para a tarefa.");
@@ -77,7 +78,7 @@ function App() {
                 <label htmlFor="descricao">Descrição</label>
                 <textarea id="descricao" name="descricao" className={erros ? "input-erro" : ""} placeholder='Insira uma descrição'></textarea>
                 <label htmlFor="date">Data</label>
-                <input type="date" id="date" name="date" className={erros ? "input-erro" : ""}/>
+                <input type="date" id="date" name="date" min={today} className={erros ? "input-erro" : ""}/>
                 <label htmlFor="time">Hora</label>
                 <input type="time" id="time" name="time" className={erros ? "input-erro" : ""}/>
                 <label htmlFor="reminder">Lembrete</label>

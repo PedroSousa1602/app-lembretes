@@ -14,14 +14,7 @@ function App() {
 
   const autoIncrementId = useRef(1);
   const [erros, setErros] = useState("");
-  const [data, setData] = useState({
-    id: null,
-    title: "",
-    descricao: "",
-    date: "",
-    time: "",
-    reminder: ""
-  });
+  const [reminders, setReminders] = useState([]);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -49,26 +42,20 @@ function App() {
       return;
     }
 
-    const data = {
+    const newReminder = {
       id: autoIncrementId.current++,
-      title: event.target.title.value,
-      descricao: event.target.descricao.value,
-      date: event.target.date.value,
-      time: event.target.time.value,
-      reminder: event.target.reminder.value
-    }
-    setData(data);
-
-    console.log('Lembrete criado com sucesso!');
-    console.log('ID:', data.id);
-    console.log('Tarefa:', data.title);
-    console.log('Data:', data.date);
-    console.log('Hora:', data.time);
-    console.log('Lembrete:', data.reminder);
-
+      title,
+      descricao,
+      date,
+      time,
+      reminder
+    };
+    setReminders([...reminders, newReminder]);
+    setErros("");
     setCreateReminder(false);
+    event.target.reset();
   }
-
+  
 
   return (
     <div className="App">
@@ -111,17 +98,20 @@ function App() {
         </div>
       )}
 
-
-      <div className="reminder-done">
-        <h3>{data.title}</h3>
-        <p>{data.descricao}</p>
+      {reminders.map((item) => (
+        <div className="reminder-done">
+        
+        <h3>{item.title}</h3>
+        <p>{item.descricao}</p>
         <div className="data-hora">
-          <span className="data">Data: {data.date}</span>
+          <span className="data">Data: {item.date}</span>
             <br />
-          <span className="hora">Hora de conclusao: {data.time}</span>
+          <span className="hora">Hora de conclusao: {item.time}</span>
         </div>
-        <span className="lembrete">Aviso: {data.reminder}</span>
+        <span className="lembrete">Aviso: {item.reminder}</span>
       </div>
+      ))}
+      
 
       <footer className="rodape">
         <nav>

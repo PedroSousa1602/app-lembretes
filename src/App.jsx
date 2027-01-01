@@ -13,9 +13,29 @@ function App() {
   };
 
   const autoIncrementId = useRef(1);
-
+  const [erros, setErros] = useState("");
+  
   function handleSubmit(event) {
     event.preventDefault();
+
+    const title = event.target.title.value.trim();
+    const date = event.target.date.value;
+    const time = event.target.time.value;
+    const reminder = event.target.reminder.value;
+
+    if (!title) {
+      setErros("Insira um título para a tarefa.");
+      return;
+    } else if (!date) {
+      setErros("Insira uma data para a tarefa.");
+      return;
+    } else if(!time) {
+      setErros("Insira uma hora para a tarefa.");
+      return;
+    } else if(!reminder) {
+      setErros("Selecione uma opção de lembrete.");
+      return;
+    }
 
     const data = {
       id: autoIncrementId.current++,
@@ -35,6 +55,7 @@ function App() {
     setCreateReminder(false);
   }
 
+
   return (
     <div className="App">
       <header className="cabecalho">
@@ -48,21 +69,24 @@ function App() {
         <div className="background">
           <div className="create-reminder-modal">
             <h2>Criar Lembrete</h2>
-            <form className="create-reminder-form" onSubmit={handleSubmit}>
-              <label htmlFor="title">Tarefa</label>
-              <input type="text" id="title" name="title" required />
-              <label htmlFor="date">Data</label>
-              <input type="date" id="date" name="date" required />
-              <label htmlFor="time">Hora</label>
-              <input type="time" id="time" name="time" required />
-              <label htmlFor="reminder">Lembrete</label>
-              <select id="reminder" name="reminder" required>
-                <option value="">Selecione</option>
-                <option value="1hr">1 hora antes</option>
-                <option value="2hr">2 horas antes</option>
-                <option value="1day">1 dia antes</option>
-                <option value="2days">2 dias antes</option>
-              </select>
+            <form className="create-reminder-form" onSubmit={handleSubmit} noValidate>
+                <div className="campo-wrapper">
+                <label htmlFor="title">Tarefa</label>
+                <input type="text" id="title" name="title" className={erros ? "input-erro" : ""} />
+                <label htmlFor="date">Data</label>
+                <input type="date" id="date" name="date" className={erros ? "input-erro" : ""}/>
+                <label htmlFor="time">Hora</label>
+                <input type="time" id="time" name="time" className={erros ? "input-erro" : ""}/>
+                <label htmlFor="reminder">Lembrete</label>
+                <select id="reminder" name="reminder" className={erros ? "input-erro" : ""}>
+                  <option value="">Selecione</option>
+                  <option value="1hr">1 hora antes</option>
+                  <option value="2hr">2 horas antes</option>
+                  <option value="1day">1 dia antes</option>
+                  <option value="2days">2 dias antes</option>
+                </select>
+                {erros && <span className="balao-erro">{erros}</span>}
+              </div>
               <div className="center">
                 <button type="submit" value="Salvar">Criar</button>
               </div>

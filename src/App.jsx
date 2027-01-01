@@ -17,7 +17,15 @@ function App() {
 
   const autoIncrementId = useRef(1);
   const [erros, setErros] = useState("");
-  const [reminders, setReminders] = useState([]);
+  const [reminders, setReminders] = useState(() => {
+    const storedReminders = localStorage.getItem("reminders");
+    return storedReminders ? JSON.parse(storedReminders) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("reminders", JSON.stringify(reminders));
+  }, [reminders]);
+  
   const today = new Date().toLocaleDateString("en-CA");
 
   async function handleSubmit(event) {

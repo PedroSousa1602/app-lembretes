@@ -1,5 +1,79 @@
 @import url('https://fonts.googleapis.com/css2?family=Ewert&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.cabecalho {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-bottom: 4px solid #ccc;
+  text-align: center;
+
+  color: #007bff;
+  font-family: "Ubuntu", sans-serif;
+  font-weight: bold;
+  font-style: normal;
+}
+
+.create-reminder-modal {
+    padding: 12px 24px 24px 24px;
+    margin: 48px 12px;
+    background: #e6f1f8;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+.create-reminder-modal h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #007bff;
+    font-family: "Ubuntu", sans-serif;
+    font-weight: bold;
+    font-style: normal;
+}
+
+.create-reminder-modal label {
+    color: #007bff;
+    font-size: 15px;
+    font-family: "Ubuntu", sans-serif;
+    font-weight: bold;
+    font-style: normal;
+}
+
+.create-reminder-modal input[type=text],
+.create-reminder-modal input[type=date] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    resize: vertical;
+}
+
+.create-reminder-modal input[type=submit] {
+    background: #64B5F6;
+    margin: 0 auto;
+    outline: 0;
+    color: white;
+    border: 0;
+    padding: 12px 24px;
+    border-radius: 4px;
+    transition: all ease-in-out 0.1s;
+    position: relative;
+    display: inline-block;
+    text-align: center;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .rodape {
   position: fixed;
   bottom: 0;

@@ -247,3 +247,84 @@ main {
   padding: 3px 8px;
   border-radius: 999px;
 }
+
+.alignment{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.done-button {
+  background: #2e633a88;
+  color: #ffffff;
+  border: 0;
+  width: 20%;
+  margin-left: auto;;
+  align-items: space-between;
+  outline: 0;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background-color 0.15s ease-in-out;
+  cursor: pointer;
+  
+}
+
+.done-button:hover {
+  background: #2e633aaf;
+  letter-spacing: 2px;
+}
+
+.confirmation-modal {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: calc(100% - 32px);
+  max-width: 420px;
+  padding: 20px 24px 24px;
+  background: #e6f1f8 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 20px;
+  border: 1px solid #9eb2d8;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25),
+              0 0 0 100vmax rgba(0, 0, 0, 0.25); /* Escurece à volta sem bugs de ::before */
+  text-align: center;
+  z-index: 10000 !important;
+}
+
+.confirmation-modal h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.confirmation-modal > div:last-child {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.confirmation-modal button {
+  display: inline-block;
+  white-space: nowrap;
+  background: #64B5F6;
+  color: #ffffff;
+  border: 0;
+  outline: 0;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background-color 0.15s ease-in-out;
+  cursor: pointer;
+  margin: 0;
+}
+
+.confirmation-modal button:hover {
+  background: #42a5f5;
+}
